@@ -37,7 +37,11 @@ export default function Navbar() {
     const targetId = item.toLowerCase() === "home" ? "hero" : item.toLowerCase();
     const el = document.getElementById(targetId);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      window.setTimeout(() => {
+        const headerOffset = 88;
+        const targetTop = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: "auto" });
+      }, 0);
     }
   };
 

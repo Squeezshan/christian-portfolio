@@ -110,12 +110,12 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className={`text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight whitespace-nowrap ${
+            className={`text-2xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight ${
               theme === "dark" ? "text-[#b8f2e6]" : "text-[#5e6472]"
             }`}
           >
             <span>Hi, I'm </span>
-            <span className="inline-flex">
+            <span className="inline">
               {nameLetters.map((char, index) => (
                 <motion.span
                   key={index}
@@ -134,11 +134,11 @@ export default function Hero() {
                     color: theme === "dark" ? "#ffffff" : "#1c1c1c",
                     transition: { duration: 0.1 },
                   }}
-                  className={`inline-block cursor-pointer origin-bottom transition-colors ${
+                  className={`${char === " " ? "inline" : "inline-block"} cursor-pointer origin-bottom transition-colors ${
                     theme === "dark" ? "text-[#b8f2e6]" : "text-[#5e6472]"
                   }`}
                 >
-                  {char === " " ? "\u00A0" : char}
+                  {char === " " ? " " : char}
                 </motion.span>
               ))}
             </span>
@@ -149,12 +149,12 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.5 }}
-            className={`text-xl sm:text-2xl font-semibold mb-6 h-10 flex items-center gap-2 ${
+            className={`text-base sm:text-2xl font-semibold mb-6 min-h-10 h-auto flex flex-wrap items-center gap-1 sm:gap-2 ${
               theme === "dark" ? "text-[#b8f2e6]" : "text-[#5e6472]"
             }`}
           >
             <span>I am a</span>
-            <span className={`inline-block border-b-2 pb-0.5 px-1 rounded transition-all ${
+            <span className={`inline-block max-w-full break-words border-b-2 pb-0.5 px-1 rounded transition-all ${
               theme === "dark" ? "border-[#b8f2e6] text-[#b8f2e6] bg-[#b8f2e6]/5" : "border-[#5e6472] text-[#5e6472] bg-[#aed9e0]/10"
             }`}>
               {currentRoleText}

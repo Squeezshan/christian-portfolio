@@ -3,6 +3,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { Project } from "@/data/portfolioData";
 import { X, CheckCircle2, AlertCircle, Layers } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useEffect } from "react";
 
 interface ProjectModalProps {
   project: Project | null;
@@ -13,11 +14,22 @@ interface ProjectModalProps {
 export default function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
   const { theme } = useTheme();
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
+
   if (!isOpen || !project) return null;
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+      <div className="fixed inset-0 z-50 flex min-h-full items-start justify-center overflow-y-auto overscroll-contain p-4 sm:items-center sm:p-6">
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -32,7 +44,10 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className={`relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl border shadow-2xl z-10 p-6 md:p-8 ${
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
+          className={`relative z-10 my-auto w-full max-w-4xl max-h-[calc(100dvh-2rem)] touch-pan-y overflow-y-auto overscroll-contain rounded-3xl border p-5 shadow-2xl sm:max-h-[90vh] md:p-8 ${
             theme === "dark"
               ? "bg-[#252525] border-[#b8f2e6]/30 text-[#b8f2e6]"
               : "bg-white border-[#aed9e0]/60 text-[#5e6472]"
@@ -53,7 +68,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
 
           {/* Title & Tags */}
           <div className="mb-6 pr-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold mb-3">{project.title}</h2>
+            <h2 id="project-modal-title" className="text-2xl md:text-4xl font-extrabold mb-3 break-words">{project.title}</h2>
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag, i) => (
                 <span
