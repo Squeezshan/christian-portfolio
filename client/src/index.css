@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --background: #fafafa;
+  --foreground: #5e6472;
+  --card: #ffffff;
+  --card-foreground: #5e6472;
+  --primary: #aed9e0;
+  --primary-foreground: #1c1c1c;
+  --secondary: #f0f4f8;
+  --secondary-foreground: #5e6472;
+  --muted: #e2e8f0;
+  --muted-foreground: #64748b;
+  --accent: #aed9e0;
+  --accent-foreground: #1c1c1c;
+  --border: #e2e8f0;
+  --ring: #aed9e0;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #1c1c1c;
+  --foreground: #b8f2e6;
+  --card: #252525;
+  --card-foreground: #b8f2e6;
+  --primary: #b8f2e6;
+  --primary-foreground: #1c1c1c;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #b8f2e6;
+  --muted: #333333;
+  --muted-foreground: #8fa39e;
+  --accent: #b8f2e6;
+  --accent-foreground: #1c1c1c;
+  --border: rgba(184, 242, 230, 0.15);
+  --ring: #b8f2e6;
+  --radius: 0.75rem;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 242, 230, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 242, 230, 0.5);
+}
